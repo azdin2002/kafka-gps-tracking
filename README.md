@@ -62,7 +62,7 @@ et toutes les données sont persistées dans **MongoDB**.
 
 ```bash
 # Cloner le projet
-git clone <url-du-repo>
+git clone https://github.com/azdin2002/kafka-gps-tracking.git
 cd kafka-gps-livraison
 
 # Installer les packages Node.js
