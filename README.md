@@ -1,4 +1,4 @@
-# 🚴 Système de Suivi GPS en Temps Réel
+#  Système de Suivi GPS en Temps Réel
 ## Apache Kafka + MongoDB + Node.js
 
 > Projet d'exposé — Master DevOps & Cloud Computing  
