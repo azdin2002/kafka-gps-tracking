@@ -1,0 +1,20 @@
+{
+  "name": "kafka-gps-livraison",
+  "version": "1.0.0",
+  "description": "Système de suivi GPS en temps réel avec Apache Kafka et MongoDB",
+  "main": "index.js",
+  "scripts": {
+    "admin": "node src/admin.js",
+    "producer": "node src/producer.js",
+    "tracking": "node src/tracking-consumer.js",
+    "notification": "node src/notification-consumer.js",
+    "dashboard": "node src/dashboard.js"
+  },
+  "dependencies": {
+    "kafkajs": "^2.2.4",
+    "mongodb": "^6.3.0",
+    "chalk": "^4.1.2"
+  },
+  "author": "Master DevOps - FP Larache",
+  "license": "MIT"
+}
