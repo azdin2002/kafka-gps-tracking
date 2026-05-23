@@ -1,4 +1,5 @@
-# Suivi GPS Livraison en temps réel
+#  Système de Suivi GPS en Temps Réel
+## Apache Kafka + MongoDB + Node.js
 
 Projet académique — Master DevOps et Cloud Computing  
 Faculté Polydisciplinaire de Larache  
@@ -71,25 +72,9 @@ Objectifs pédagogiques :
 Vérification :
 
 ```bash
-node --version
-npm --version
-docker --version
-```
-
----
-
-## 5. Ports utilisés (projet GPS)
-
-Ce projet utilise des ports dédiés pour pouvoir tourner en parallèle d’un autre projet Kafka sur la même machine :
-
-| Service        | Port hôte | URL / connexion              |
-|----------------|-----------|------------------------------|
-| Dashboard web  | 5000      | http://localhost:5000        |
-| Kafka (client) | 9093      | localhost:9093               |
-| MongoDB        | 27018     | mongodb://localhost:27018    |
-| Kafka UI       | 8082      | http://localhost:8082        |
-
-Conteneurs Docker : `zookeeper-gps`, `kafka-gps`, `mongodb-gps`, `kafka-ui-gps`.
+# Cloner le projet
+git clone https://github.com/azdin2002/kafka-gps-tracking.git
+cd kafka-gps-livraison
 
 ---
 
