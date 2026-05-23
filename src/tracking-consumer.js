@@ -3,15 +3,14 @@
 // Affiche un suivi en temps réel dans le terminal
 
 const kafka = require("../config/kafka");
-const { connectMongo, getDb, closeMongo } = require("../config/mongo");
+const { getDb, closeMongo } = require("../config/mongo");
 const chalk = require("chalk");
 
 const TOPIC = "location_topic";
 const GROUP_ID = "tracking-group"; // Groupe indépendant du notification-consumer
 
 async function demarrerTracking() {
-  // Connexion MongoDB d'abord
-  await connectMongo();
+  await getDb();
 
   const consumer = kafka.consumer({ groupId: GROUP_ID });
 
@@ -32,7 +31,7 @@ async function demarrerTracking() {
           const data = JSON.parse(message.value.toString());
 
           // ── Sauvegarde dans MongoDB ─────────────────────────────────────
-          const db = getDb();
+          const db = await getDb();
           const collection = db.collection("positions");
 
           const document = {

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Suivi des livraisons</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="layout">
+
+    <aside class="sidebar">
+      <header class="sidebar-header">
+        <p class="app-label">Plateforme interne</p>
+        <div class="title-row">
+          <h1>Suivi des livraisons</h1>
+          <span class="status-indicator" id="stream-status" data-state="offline">
+            <span class="status-dot"></span>
+            <span class="status-text">Hors ligne</span>
+          </span>
+        </div>
+        <p class="system-meta">Broker Kafka · localhost:9093</p>
+      </header>
+
+      <section class="stats-section" aria-label="Indicateurs">
+        <h2 class="section-title">Vue d'ensemble</h2>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <span class="stat-label">Positions enregistrées</span>
+            <span class="stat-value" id="stat-positions">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Alertes clients</span>
+            <span class="stat-value" id="stat-notifications">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Livraisons terminées</span>
+            <span class="stat-value" id="stat-livraisons">0</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="config-section">
+        <h2 class="section-title">Simulation GPS</h2>
+
+        <div class="field">
+          <label for="cfg-intervalle">
+            Fréquence d'envoi
+            <span class="field-hint" id="val-intervalle">2 s</span>
+          </label>
+          <input type="range" id="cfg-intervalle" min="500" max="5000" step="500" value="2000">
+        </div>
+
+        <div class="field">
+          <label for="cfg-vitesse">
+            Vitesse maximale
+            <span class="field-hint" id="val-vitesse">50 km/h</span>
+          </label>
+          <input type="range" id="cfg-vitesse" min="10" max="120" step="10" value="50">
+        </div>
+
+        <div class="field">
+          <label for="cfg-nom">Nom du livreur</label>
+          <input type="text" id="cfg-nom" value="Youssef" autocomplete="off">
+        </div>
+
+        <div class="field">
+          <label for="cfg-id">Identifiant livreur</label>
+          <input type="text" id="cfg-id" value="LIV-042" autocomplete="off">
+        </div>
+      </section>
+
+      <div class="sidebar-actions">
+        <button type="button" id="btn-start" class="btn btn-primary">Démarrer la simulation</button>
+        <button type="button" id="btn-stop" class="btn btn-outline" disabled>Arrêter la simulation</button>
+        <button type="button" id="btn-reset" class="btn btn-ghost">Effacer l'historique</button>
+        <a
+          href="http://localhost:8082"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-outline btn-external"
+        >
+          Ouvrir Kafka UI
+        </a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="main-header">
+        <nav class="tabs" role="tablist" aria-label="Sections du tableau de bord">
+          <button type="button" class="tab active" role="tab" aria-selected="true" data-tab="positions">
+            Positions en temps réel
+          </button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-tab="notifications">
+            Alertes et statuts
+          </button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-tab="producer-log">
+            Journal d'émission
+          </button>
+        </nav>
+      </header>
+
+      <div id="tab-positions" class="tab-panel active" role="tabpanel">
+        <p class="panel-description">Dernières coordonnées reçues depuis le flux Kafka.</p>
+        <div id="positions-list" class="record-list"></div>
+      </div>
+
+      <div id="tab-notifications" class="tab-panel hidden" role="tabpanel">
+        <p class="panel-description">Notifications générées lors de l'approche ou de la livraison.</p>
+        <div id="notifications-list" class="record-list"></div>
+      </div>
+
+      <div id="tab-producer-log" class="tab-panel hidden" role="tabpanel">
+        <p class="panel-description">Messages publiés par le simulateur GPS.</p>
+        <div id="producer-log" class="log-panel"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

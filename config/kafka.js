@@ -3,17 +3,30 @@
 
 const { Kafka, logLevel } = require("kafkajs");
 
-// Création de l'instance Kafka partagée par tous les services
 const kafka = new Kafka({
   clientId: "gps-livraison",
-  brokers: ["localhost:9092"],
-  // On réduit les logs pour ne pas polluer le terminal pendant la démo
+  brokers: [process.env.KAFKA_BROKER || "localhost:9093"],
   logLevel: logLevel.ERROR,
-  // Retry automatique si Kafka n'est pas encore prêt
   retry: {
     initialRetryTime: 300,
     retries: 10,
   },
 });
+
+function createConsumer(groupId) {
+  return kafka.consumer({ groupId });
+}
+
+function createProducer() {
+  return kafka.producer();
+}
+
+async function connectKafka() {
+  return kafka;
+}
+
+kafka.createConsumer = createConsumer;
+kafka.createProducer = createProducer;
+kafka.connectKafka = connectKafka;
 
 module.exports = kafka;

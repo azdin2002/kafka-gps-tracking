@@ -1,9 +1,11 @@
 {
   "name": "kafka-gps-livraison",
-  "version": "1.0.0",
-  "description": "Système de suivi GPS en temps réel avec Apache Kafka et MongoDB",
-  "main": "index.js",
+  "version": "2.0.0",
+  "description": "Système de suivi GPS en temps réel avec Apache Kafka et MongoDB — Dashboard web intégré",
+  "main": "server/index.js",
   "scripts": {
+    "start": "node server/index.js",
+    "dev": "nodemon server/index.js",
     "admin": "node src/admin.js",
     "producer": "node src/producer.js",
     "tracking": "node src/tracking-consumer.js",
@@ -13,7 +15,14 @@
   "dependencies": {
     "kafkajs": "^2.2.4",
     "mongodb": "^6.3.0",
-    "chalk": "^4.1.2"
+    "chalk": "^4.1.2",
+    "express": "^4.18.2",
+    "socket.io": "^4.7.2",
+    "cors": "^2.8.5",
+    "http-proxy-middleware": "^2.0.6"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
   },
   "author": "Master DevOps - FP Larache",
   "license": "MIT"

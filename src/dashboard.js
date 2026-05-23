@@ -2,7 +2,7 @@
 // Tableau de bord : affiche les statistiques depuis MongoDB
 // Exécutez après la démo pour voir ce qui a été stocké
 
-const { connectMongo, getDb, closeMongo } = require("../config/mongo");
+const { getDb, closeMongo } = require("../config/mongo");
 const chalk = require("chalk");
 
 async function afficherDashboard() {
@@ -10,8 +10,7 @@ async function afficherDashboard() {
   console.log(chalk.cyan.bold("  DASHBOARD — Suivi GPS Livraison"));
   console.log(chalk.cyan.bold("═".repeat(60) + "\n"));
 
-  await connectMongo();
-  const db = getDb();
+  const db = await getDb();
 
   try {
     // ── 1. Statistiques générales ───────────────────────────────────────────

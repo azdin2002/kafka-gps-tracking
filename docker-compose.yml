@@ -1,48 +1,63 @@
-version: "3.8"
-
 services:
-  zookeeper:
+  zookeeper-gps:
     image: confluentinc/cp-zookeeper:7.4.0
-    container_name: zookeeper
+    container_name: zookeeper-gps
     networks:
-      - kafka-network
+      - gps-network
     environment:
       ZOOKEEPER_CLIENT_PORT: 2181
       ZOOKEEPER_TICK_TIME: 2000
 
-  kafka:
+  kafka-gps:
     image: confluentinc/cp-kafka:7.4.0
-    container_name: kafka
+    container_name: kafka-gps
     networks:
-      - kafka-network
+      - gps-network
     depends_on:
-      - zookeeper
+      - zookeeper-gps
     ports:
-      - "9092:9092"
+      - "9093:9093"
     environment:
       KAFKA_BROKER_ID: 1
-      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
-      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092
-      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper-gps:2181
+      # PLAINTEXT (29092) = communication inter-conteneurs sur le réseau Docker
+      # PLAINTEXT_HOST (9093) = clients Node.js / CLI sur la machine hôte
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:29092,PLAINTEXT_HOST://0.0.0.0:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka-gps:29092,PLAINTEXT_HOST://localhost:9093
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
       KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
       KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
 
-  mongodb:
-    image: mongo:6.0
-    container_name: mongodb
+  mongodb-gps:
+    image: mongo:7.0
+    container_name: mongodb-gps
     networks:
-      - kafka-network
+      - gps-network
     ports:
-      - "27017:27017"
+      - "27018:27017"
     volumes:
-      - mongo-data:/data/db
+      - mongo_data_gps:/data/db
     environment:
       MONGO_INITDB_DATABASE: gps_livraison
 
+  kafka-ui-gps:
+    image: provectuslabs/kafka-ui:latest
+    container_name: kafka-ui-gps
+    networks:
+      - gps-network
+    ports:
+      - "8082:8080"
+    depends_on:
+      - kafka-gps
+    environment:
+      KAFKA_CLUSTERS_0_NAME: gps-local
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka-gps:29092
+      KAFKA_CLUSTERS_0_ZOOKEEPER: zookeeper-gps:2181
+
 networks:
-  kafka-network:
+  gps-network:
     driver: bridge
 
 volumes:
-  mongo-data:
+  mongo_data_gps:
