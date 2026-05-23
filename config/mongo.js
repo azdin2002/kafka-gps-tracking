@@ -16,10 +16,10 @@ async function getDb() {
     client = new MongoClient(MONGO_URI);
     await client.connect();
     db = client.db(DB_NAME);
-    console.log(`✅ MongoDB connecté — base: ${DB_NAME}`);
+    console.log(`MongoDB connecté — base: ${DB_NAME}`);
     return db;
   } catch (err) {
-    console.error("❌ Erreur connexion MongoDB:", err.message);
+    console.error("Erreur connexion MongoDB:", err.message);
     throw err;
   }
 }
@@ -38,7 +38,7 @@ async function closeDb() {
     await client.close();
     client = null;
     db = null;
-    console.log("🔌 MongoDB déconnecté");
+    console.log("MongoDB déconnecté");
   }
 }
 

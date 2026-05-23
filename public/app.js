@@ -250,7 +250,7 @@ function updateStatsDisplay(stats) {
 }
 
 function formatTime(ts) {
-  if (!ts) return "—";
+  if (!ts) return "-";
   return new Date(ts).toLocaleTimeString("fr-FR", {
     hour: "2-digit",
     minute: "2-digit",

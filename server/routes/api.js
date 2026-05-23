@@ -18,7 +18,7 @@ router.get("/stats", async (req, res) => {
     ]);
     res.json({ positions, notifications, livraisons });
   } catch (err) {
-    console.error("❌ GET /api/stats:", err.message);
+    console.error("GET /api/stats:", err.message);
     res.status(500).json({ error: err.message });
   }
 });
@@ -35,7 +35,7 @@ router.get("/positions", async (req, res) => {
       .toArray();
     res.json(positions);
   } catch (err) {
-    console.error("❌ GET /api/positions:", err.message);
+    console.error("GET /api/positions:", err.message);
     res.status(500).json({ error: err.message });
   }
 });
@@ -52,7 +52,7 @@ router.get("/notifications", async (req, res) => {
       .toArray();
     res.json(notifications);
   } catch (err) {
-    console.error("❌ GET /api/notifications:", err.message);
+    console.error("GET /api/notifications:", err.message);
     res.status(500).json({ error: err.message });
   }
 });
@@ -62,7 +62,7 @@ router.post("/producer/start", async (req, res) => {
     const result = await startProducer(req.body);
     res.json(result);
   } catch (err) {
-    console.error("❌ POST /api/producer/start:", err.message);
+    console.error("POST /api/producer/start:", err.message);
     res.status(500).json({ success: false, message: err.message });
   }
 });
@@ -72,7 +72,7 @@ router.post("/producer/stop", async (req, res) => {
     const result = await stopProducer();
     res.json(result);
   } catch (err) {
-    console.error("❌ POST /api/producer/stop:", err.message);
+    console.error("POST /api/producer/stop:", err.message);
     res.status(500).json({ success: false, message: err.message });
   }
 });
@@ -93,7 +93,7 @@ router.delete("/data", async (req, res) => {
     }
     res.json({ success: true, message: "Données supprimées" });
   } catch (err) {
-    console.error("❌ DELETE /api/data:", err.message);
+    console.error("DELETE /api/data:", err.message);
     res.status(500).json({ success: false, message: err.message });
   }
 });

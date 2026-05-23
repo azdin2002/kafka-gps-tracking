@@ -16,10 +16,10 @@ async function demarrerTracking() {
 
   try {
     await consumer.connect();
-    console.log(chalk.green("✅ Tracking Consumer connecté à Kafka"));
-    console.log(chalk.blue(`📡 Écoute du topic: ${TOPIC}`));
-    console.log(chalk.blue(`👥 Groupe: ${GROUP_ID}`));
-    console.log(chalk.gray("─".repeat(60)));
+    console.log(chalk.green("Tracking Consumer connecté à Kafka"));
+    console.log(chalk.blue(`Écoute du topic: ${TOPIC}`));
+    console.log(chalk.blue(`Groupe: ${GROUP_ID}`));
+    console.log(chalk.gray("-".repeat(60)));
 
     // Souscription au topic depuis le début
     await consumer.subscribe({ topic: TOPIC, fromBeginning: true });
@@ -30,7 +30,7 @@ async function demarrerTracking() {
           // Parsing du message JSON
           const data = JSON.parse(message.value.toString());
 
-          // ── Sauvegarde dans MongoDB ─────────────────────────────────────
+          // Sauvegarde dans MongoDB
           const db = await getDb();
           const collection = db.collection("positions");
 
@@ -50,7 +50,7 @@ async function demarrerTracking() {
 
           const result = await collection.insertOne(document);
 
-          // ── Affichage terminal ──────────────────────────────────────────
+          // Affichage terminal
           const couleurStatut =
             data.statut === "arrive" ? chalk.green :
             data.statut === "approche" ? chalk.yellow :
@@ -63,23 +63,23 @@ async function demarrerTracking() {
             ` | ` + chalk.magenta(`${data.latitude}, ${data.longitude}`) +
             ` | ` + couleurStatut(data.statut.toUpperCase()) +
             ` | ` + chalk.cyan(`${data.vitesse_kmh} km/h`) +
-            ` | ` + chalk.gray(`💾 _id: ${result.insertedId.toString().slice(-6)}`)
+            ` | ` + chalk.gray(`id: ${result.insertedId.toString().slice(-6)}`)
           );
 
         } catch (err) {
-          console.error(chalk.red("❌ Erreur traitement message:", err.message));
+          console.error(chalk.red("Erreur traitement message:", err.message));
         }
       },
     });
 
   } catch (err) {
-    console.error(chalk.red("❌ Erreur Tracking Consumer:", err.message));
+    console.error(chalk.red("Erreur Tracking Consumer:", err.message));
     process.exit(1);
   }
 
   // Arrêt propre avec Ctrl+C
   process.on("SIGINT", async () => {
-    console.log(chalk.yellow("\n⛔ Arrêt du tracking consumer..."));
+    console.log(chalk.yellow("\nArrêt du tracking consumer..."));
     await consumer.disconnect();
     await closeMongo();
     process.exit(0);

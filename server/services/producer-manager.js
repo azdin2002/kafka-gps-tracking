@@ -49,7 +49,7 @@ async function startProducer(config = {}) {
     producerInstance = kafka.createProducer();
     await producerInstance.connect();
   } catch (err) {
-    console.error("❌ Producer Kafka:", err.message);
+    console.error("Erreur producer Kafka:", err.message);
     return { success: false, message: err.message };
   }
 
@@ -113,7 +113,7 @@ async function startProducer(config = {}) {
         }
       }
     } catch (err) {
-      console.error("❌ Envoi producer:", err.message);
+      console.error("Erreur envoi producer:", err.message);
     }
   }, cfg.intervalle_ms);
 
@@ -138,7 +138,7 @@ async function stopProducer() {
     try {
       await producerInstance.disconnect();
     } catch (err) {
-      console.error("❌ Déconnexion producer:", err.message);
+      console.error("Erreur déconnexion producer:", err.message);
     }
     producerInstance = null;
   }

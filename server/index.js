@@ -31,9 +31,9 @@ app.use("/api", apiRoutes);
 app.use("/kafka-proxy", kafkaUiRoutes);
 
 io.on("connection", (socket) => {
-  console.log("🔌 Client connecté:", socket.id);
+  console.log("Client WebSocket connecté:", socket.id);
   socket.on("disconnect", () => {
-    console.log("🔌 Client déconnecté:", socket.id);
+    console.log("Client WebSocket déconnecté:", socket.id);
   });
 });
 
@@ -43,19 +43,19 @@ async function bootstrap() {
   try {
     await getDb();
   } catch (err) {
-    console.error("❌ MongoDB indisponible au démarrage:", err.message);
+    console.error("MongoDB indisponible au démarrage:", err.message);
     console.error("   Lancez: docker-compose up -d");
   }
 
   server.listen(PORT, async () => {
-    console.log(`🚀 Serveur démarré sur http://localhost:${PORT}`);
-    console.log(`📊 Kafka UI disponible sur http://localhost:8082`);
+    console.log(`Serveur démarré sur http://localhost:${PORT}`);
+    console.log(`Kafka UI: http://localhost:8082`);
     await startConsumers();
   });
 }
 
 process.on("SIGINT", async () => {
-  console.log("\n⛔ Arrêt du serveur...");
+  console.log("\nArrêt du serveur...");
   const { stopConsumers } = require("./services/consumer-manager");
   const { stopProducer } = require("./services/producer-manager");
   const { closeDb } = require("../config/mongo");
@@ -66,6 +66,6 @@ process.on("SIGINT", async () => {
 });
 
 bootstrap().catch((err) => {
-  console.error("❌ Erreur démarrage serveur:", err.message);
+  console.error("Erreur démarrage serveur:", err.message);
   process.exit(1);
 });

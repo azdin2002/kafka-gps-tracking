@@ -10,7 +10,7 @@ const kafkaUiProxy = createProxyMiddleware({
   changeOrigin: true,
   pathRewrite: { "^/kafka-proxy": "" },
   onError: (err, req, res) => {
-    console.error("❌ Proxy Kafka UI:", err.message);
+    console.error("Proxy Kafka UI:", err.message);
     res.status(502).json({
       error: "Kafka UI indisponible",
       hint: "Lancez docker-compose up -d et ouvrez http://localhost:8082",
