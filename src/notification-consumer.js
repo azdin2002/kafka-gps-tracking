@@ -3,7 +3,7 @@
 // Sauvegarde les notifications importantes dans MongoDB
 
 const kafka = require("../config/kafka");
-const { connectMongo, getDb, closeMongo } = require("../config/mongo");
+const { getDb, closeMongo } = require("../config/mongo");
 const chalk = require("chalk");
 
 const TOPIC = "location_topic";
@@ -31,8 +31,7 @@ function calculerDistance(lat1, lon1, lat2, lon2) {
 }
 
 async function demarrerNotifications() {
-  // Connexion MongoDB d'abord
-  await connectMongo();
+  await getDb();
 
   const consumer = kafka.consumer({ groupId: GROUP_ID });
 
@@ -50,7 +49,7 @@ async function demarrerNotifications() {
       eachMessage: async ({ topic, partition, message }) => {
         try {
           const data = JSON.parse(message.value.toString());
-          const db = getDb();
+          const db = await getDb();
           const collection = db.collection("notifications");
 
           // Calculer la distance exacte en temps réel

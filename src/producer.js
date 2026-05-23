@@ -5,11 +5,13 @@
 const kafka = require("../config/kafka");
 const chalk = require("chalk");
 
-// ─── Configuration du livreur ────────────────────────────────────────────────
+// ─── Configuration du livreur (surcharge via variables d'environnement) ─────
 const LIVREUR = {
-  id: "LIV-042",
-  nom: "Youssef",
+  id: process.env.LIVREUR_ID || "LIV-042",
+  nom: process.env.LIVREUR_NOM || "Youssef",
 };
+
+const INTERVALLE_MS = parseInt(process.env.INTERVALLE_MS, 10) || 2000;
 
 // Position de départ : Larache, Maroc (centre-ville)
 const DEPART = {
@@ -24,7 +26,6 @@ const CLIENT = {
 };
 
 const TOPIC = "location_topic";
-const INTERVALLE_MS = 2000; // Envoie une position toutes les 2 secondes
 
 // ─── Calcul de distance (formule Haversine) ──────────────────────────────────
 function calculerDistance(lat1, lon1, lat2, lon2) {

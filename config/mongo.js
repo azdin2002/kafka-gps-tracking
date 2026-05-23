@@ -3,40 +3,43 @@
 
 const { MongoClient } = require("mongodb");
 
-const URI = "mongodb://admin:admin123@localhost:27017/gps_livraison?authSource=admin";
+const MONGO_URI =
+  process.env.MONGO_URI || "mongodb://localhost:27018";
 const DB_NAME = "gps_livraison";
 
 let client = null;
 let db = null;
 
-// Connexion à MongoDB
-async function connectMongo() {
+async function getDb() {
+  if (db) return db;
   try {
-    client = new MongoClient(URI);
+    client = new MongoClient(MONGO_URI);
     await client.connect();
     db = client.db(DB_NAME);
-    console.log(`✅ MongoDB connecté — base de données: ${DB_NAME}`);
+    console.log(`✅ MongoDB connecté — base: ${DB_NAME}`);
     return db;
   } catch (err) {
     console.error("❌ Erreur connexion MongoDB:", err.message);
-    process.exit(1);
+    throw err;
   }
 }
 
-// Retourne l'instance de la base de données
-function getDb() {
-  if (!db) {
-    throw new Error("MongoDB non connecté. Appelez connectMongo() d'abord.");
-  }
-  return db;
+/** Alias pour les scripts CLI existants */
+async function connectMongo() {
+  return getDb();
 }
 
-// Fermeture propre de la connexion
 async function closeMongo() {
+  await closeDb();
+}
+
+async function closeDb() {
   if (client) {
     await client.close();
+    client = null;
+    db = null;
     console.log("🔌 MongoDB déconnecté");
   }
 }
 
-module.exports = { connectMongo, getDb, closeMongo };
+module.exports = { getDb, connectMongo, closeMongo, closeDb };
