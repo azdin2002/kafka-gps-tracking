@@ -4,8 +4,7 @@
 Projet académique — Master DevOps et Cloud Computing  
 Faculté Polydisciplinaire de Larache  
 Module : Bases de données NoSQL / Architecture distribuée  
-
-**Auteur :** [Votre nom]  
+  
 **Année universitaire :** 2025-2026  
 
 ---
@@ -113,16 +112,6 @@ npm start
 ```
 
 Ouvrir le navigateur : **http://localhost:5000**
-
-### 7.4 Déroulé de la soutenance
-
-1. Vérifier que l’indicateur affiche « Hors ligne ».
-2. Onglet **Positions en temps réel** : liste vide au départ.
-3. Cliquer sur **Démarrer la simulation** (panneau gauche).
-4. Observer l’indicateur **En direct**, les compteurs et les cartes qui s’ajoutent.
-5. Passer à **Alertes et statuts** quand le livreur entre en phase d’approche puis de livraison.
-6. Consulter **Journal d’émission** pour les messages bruts envoyés à Kafka.
-7. Optionnel : ouvrir Kafka UI sur http://localhost:8082 pour montrer le topic et les consumer groups.
 
 ### 7.5 Réinitialiser les données
 
