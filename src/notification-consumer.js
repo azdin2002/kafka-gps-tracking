@@ -7,15 +7,13 @@ const { getDb, closeMongo } = require("../config/mongo");
 const chalk = require("chalk");
 
 const TOPIC = "location_topic";
-const GROUP_ID = "notification-group"; // IMPORTANT: groupe DIFFÉRENT du tracking
+const GROUP_ID = "notification-group";
 
-// Position du client (même que dans le producer)
 const CLIENT = {
   latitude: 35.1850,
   longitude: -5.9480,
 };
 
-// ─── Calcul de distance (formule Haversine) ──────────────────────────────────
 function calculerDistance(lat1, lon1, lat2, lon2) {
   const R = 6371000;
   const dLat = ((lat2 - lat1) * Math.PI) / 180;
@@ -37,10 +35,10 @@ async function demarrerNotifications() {
 
   try {
     await consumer.connect();
-    console.log(chalk.green("✅ Notification Consumer connecté à Kafka"));
-    console.log(chalk.yellow(`🔔 Écoute des alertes sur: ${TOPIC}`));
-    console.log(chalk.yellow(`👥 Groupe: ${GROUP_ID}`));
-    console.log(chalk.gray("─".repeat(60)));
+    console.log(chalk.green("Notification Consumer connecté à Kafka"));
+    console.log(chalk.yellow(`Écoute des alertes sur: ${TOPIC}`));
+    console.log(chalk.yellow(`Groupe: ${GROUP_ID}`));
+    console.log(chalk.gray("-".repeat(60)));
     console.log(chalk.gray("En attente d'événements importants...\n"));
 
     await consumer.subscribe({ topic: TOPIC, fromBeginning: true });
@@ -52,27 +50,23 @@ async function demarrerNotifications() {
           const db = await getDb();
           const collection = db.collection("notifications");
 
-          // Calculer la distance exacte en temps réel
           const distanceMetres = calculerDistance(
             data.latitude, data.longitude,
             CLIENT.latitude, CLIENT.longitude
           );
 
-          // ── CAS 1 : Livreur en approche ────────────────────────────────
           if (data.statut === "approche") {
             const notifMessage = `${data.nom} approche de votre adresse ! Distance: ${distanceMetres}m`;
 
-            // Affichage alerte dans le terminal
             console.log(
-              chalk.yellow.bold(`\n🔔 NOTIFICATION`) +
+              chalk.yellow.bold("\nNOTIFICATION APPROCHE") +
               chalk.gray(` [${new Date().toLocaleTimeString()}]`)
             );
-            console.log(chalk.yellow(`   👤 Livreur : ${data.nom} (${data.livreur_id})`));
-            console.log(chalk.yellow(`   📍 Position: ${data.latitude}, ${data.longitude}`));
-            console.log(chalk.yellow.bold(`   📏 Distance: ${distanceMetres} mètres`));
-            console.log(chalk.yellow(`   ⚡ Vitesse : ${data.vitesse_kmh} km/h`));
+            console.log(chalk.yellow(`   Livreur : ${data.nom} (${data.livreur_id})`));
+            console.log(chalk.yellow(`   Position: ${data.latitude}, ${data.longitude}`));
+            console.log(chalk.yellow.bold(`   Distance: ${distanceMetres} mètres`));
+            console.log(chalk.yellow(`   Vitesse : ${data.vitesse_kmh} km/h`));
 
-            // Sauvegarde dans MongoDB
             await collection.insertOne({
               type: "approche",
               livreur_id: data.livreur_id,
@@ -85,19 +79,15 @@ async function demarrerNotifications() {
               saved_at: new Date(),
             });
 
-            console.log(chalk.gray(`   💾 Notification sauvegardée dans MongoDB\n`));
-          }
-
-          // ── CAS 2 : Livreur arrivé ──────────────────────────────────────
-          else if (data.statut === "arrive") {
+            console.log(chalk.gray("   Notification sauvegardée dans MongoDB\n"));
+          } else if (data.statut === "arrive") {
             console.log(
-              chalk.green.bold(`\n✅ LIVRAISON EFFECTUÉE`) +
+              chalk.green.bold("\nLIVRAISON EFFECTUEE") +
               chalk.gray(` [${new Date().toLocaleTimeString()}]`)
             );
-            console.log(chalk.green(`   👤 Livreur : ${data.nom} (${data.livreur_id})`));
-            console.log(chalk.green(`   🎉 Le colis a été livré avec succès !`));
+            console.log(chalk.green(`   Livreur : ${data.nom} (${data.livreur_id})`));
+            console.log(chalk.green("   Le colis a été livré avec succès"));
 
-            // Sauvegarde dans MongoDB
             await collection.insertOne({
               type: "arrive",
               livreur_id: data.livreur_id,
@@ -108,26 +98,20 @@ async function demarrerNotifications() {
               saved_at: new Date(),
             });
 
-            console.log(chalk.gray(`   💾 Livraison sauvegardée dans MongoDB\n`));
+            console.log(chalk.gray("   Livraison sauvegardée dans MongoDB\n"));
           }
-
-          // ── CAS 3 : En route → on ignore silencieusement ───────────────
-          // (pas de log pour ne pas polluer le terminal)
-
         } catch (err) {
-          console.error(chalk.red("❌ Erreur traitement notification:", err.message));
+          console.error(chalk.red("Erreur traitement notification:", err.message));
         }
       },
     });
-
   } catch (err) {
-    console.error(chalk.red("❌ Erreur Notification Consumer:", err.message));
+    console.error(chalk.red("Erreur Notification Consumer:", err.message));
     process.exit(1);
   }
 
-  // Arrêt propre avec Ctrl+C
   process.on("SIGINT", async () => {
-    console.log(chalk.yellow("\n⛔ Arrêt du notification consumer..."));
+    console.log(chalk.yellow("\nArrêt du notification consumer..."));
     await consumer.disconnect();
     await closeMongo();
     process.exit(0);

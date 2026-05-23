@@ -5,7 +5,7 @@
 const kafka = require("../config/kafka");
 const chalk = require("chalk");
 
-// ─── Configuration du livreur (surcharge via variables d'environnement) ─────
+// Configuration du livreur (surcharge via variables d'environnement)
 const LIVREUR = {
   id: process.env.LIVREUR_ID || "LIV-042",
   nom: process.env.LIVREUR_NOM || "Youssef",
@@ -27,7 +27,7 @@ const CLIENT = {
 
 const TOPIC = "location_topic";
 
-// ─── Calcul de distance (formule Haversine) ──────────────────────────────────
+// Calcul de distance (formule Haversine)
 function calculerDistance(lat1, lon1, lat2, lon2) {
   const R = 6371000; // Rayon de la Terre en mètres
   const dLat = ((lat2 - lat1) * Math.PI) / 180;
@@ -42,24 +42,24 @@ function calculerDistance(lat1, lon1, lat2, lon2) {
   return R * c; // Distance en mètres
 }
 
-// ─── Déterminer le statut selon la distance ──────────────────────────────────
+// Déterminer le statut selon la distance
 function getStatut(distanceMetres) {
   if (distanceMetres < 10) return "arrive";
   if (distanceMetres < 100) return "approche";
   return "en_route";
 }
 
-// ─── Programme principal ─────────────────────────────────────────────────────
+// Programme principal
 async function demarrerProducer() {
   const producer = kafka.producer();
 
   try {
     await producer.connect();
-    console.log(chalk.green("✅ Producer connecté à Kafka"));
-    console.log(chalk.cyan(`🚴 Livreur: ${LIVREUR.nom} (${LIVREUR.id})`));
-    console.log(chalk.cyan(`📍 Départ : ${DEPART.latitude}, ${DEPART.longitude}`));
-    console.log(chalk.cyan(`🏠 Client : ${CLIENT.latitude}, ${CLIENT.longitude}`));
-    console.log(chalk.gray("─".repeat(60)));
+    console.log(chalk.green("Producer connecté à Kafka"));
+    console.log(chalk.cyan(`Livreur: ${LIVREUR.nom} (${LIVREUR.id})`));
+    console.log(chalk.cyan(`Départ : ${DEPART.latitude}, ${DEPART.longitude}`));
+    console.log(chalk.cyan(`Client : ${CLIENT.latitude}, ${CLIENT.longitude}`));
+    console.log(chalk.gray("-".repeat(60)));
 
     let latActuelle = DEPART.latitude;
     let lonActuelle = DEPART.longitude;
@@ -123,7 +123,7 @@ async function demarrerProducer() {
 
       console.log(
         chalk.gray(`[${new Date().toLocaleTimeString()}]`) +
-        chalk.white(` 📤 Envoyé → `) +
+        chalk.white(` Envoyé -> `) +
         chalk.magenta(`${message.latitude}, ${message.longitude}`) +
         ` | ` + couleurStatut(`${statut.toUpperCase()}`) +
         ` | ` + chalk.cyan(`${vitesse} km/h`) +
@@ -132,7 +132,7 @@ async function demarrerProducer() {
 
       // Arrêt quand le livreur est arrivé
       if (statut === "arrive") {
-        console.log(chalk.green.bold("\n🎉 Livreur arrivé ! Arrêt du producer."));
+        console.log(chalk.green.bold("\nLivreur arrivé. Arrêt du producer."));
         clearInterval(interval);
         await producer.disconnect();
         process.exit(0);
@@ -141,14 +141,14 @@ async function demarrerProducer() {
 
     // Arrêt propre avec Ctrl+C
     process.on("SIGINT", async () => {
-      console.log(chalk.yellow("\n⛔ Arrêt du producer..."));
+      console.log(chalk.yellow("\nArrêt du producer..."));
       clearInterval(interval);
       await producer.disconnect();
       process.exit(0);
     });
 
   } catch (err) {
-    console.error(chalk.red("❌ Erreur Producer:", err.message));
+    console.error(chalk.red("Erreur Producer:", err.message));
     process.exit(1);
   }
 }

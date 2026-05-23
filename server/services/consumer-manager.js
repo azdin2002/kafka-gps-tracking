@@ -19,7 +19,7 @@ async function retryOperation(fn, label) {
       return await fn();
     } catch (err) {
       console.error(
-        `❌ ${label} — tentative ${attempt}/${MAX_RETRIES}:`,
+        `Erreur ${label} — tentative ${attempt}/${MAX_RETRIES}:`,
         err.message
       );
       if (attempt === MAX_RETRIES) throw err;
@@ -60,7 +60,7 @@ async function runTrackingConsumer() {
           });
         }
       } catch (err) {
-        console.error("❌ Tracking message:", err.message);
+        console.error("Erreur tracking message:", err.message);
       }
     },
   });
@@ -100,7 +100,7 @@ async function runNotificationConsumer() {
           global.io.emit("new_notification", notification);
         }
       } catch (err) {
-        console.error("❌ Notification message:", err.message);
+        console.error("Erreur notification message:", err.message);
       }
     },
   });
@@ -112,10 +112,10 @@ async function startConsumers() {
       await runTrackingConsumer();
       await runNotificationConsumer();
     }, "Démarrage consumers Kafka");
-    console.log("✅ Consumers démarrés et en écoute (groupes *-web)");
+    console.log("Consumers démarrés et en écoute (groupes *-web)");
   } catch (err) {
     console.error(
-      "❌ Impossible de démarrer les consumers:",
+      "Impossible de démarrer les consumers:",
       err.message,
       "\n   Vérifiez Kafka: docker-compose up -d && npm run admin"
     );
